@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Muhammad Dani Noar — Backend, Full-Stack &amp; AI Security Engineer</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141413'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c24124'/%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="Portfolio of Muhammad Dani Noar — Information Systems @ Universitas Andalas. Building reliable Go backends, AI security firewalls, OWASP LLM CI gates, and multi-tenant web applications."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="#top" class="wordmark">
+        <span class="wordmark-dot" aria-hidden="true"></span>
+        <span>M. DANI NOAR</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#systems">Architecture</a>
+        <a href="#background">Background</a>
+        <a href="#contact">Contact</a>
+        <button type="button" id="theme-toggle" class="theme-btn" aria-label="Toggle color theme">
+          Dark
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Editorial Hero -->
+    <section class="hero container">
+      <div class="hero-main">
+        <p class="eyebrow">PADANG, INDONESIA · INFORMATION SYSTEMS @ UNIVERSITAS ANDALAS</p>
+        <h1 class="hero-title">
+          Engineering <em>reliable</em> backends, AI security defenses, and software that ships CI&#8209;green.
+        </h1>
+        <p class="hero-lead">
+          I build production-oriented developer tools, multi-tenant web systems, and security
+          infrastructure across <strong>Go</strong>, <strong>TypeScript</strong>, and <strong>Python</strong>.
+          Every flagship project ships with automated adversarial tests, measured benchmarks, and reproducible releases.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#work">Explore Selected Work</a>
+          <a class="btn-link" href="https://github.com/muhammaddani" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a class="btn-link" href="https://www.linkedin.com/in/daninoar" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+
+      <aside class="dossier" aria-label="Engineering dossier">
+        <div class="dossier-head">
+          <span class="mono">DOSSIER // 2026</span>
+          <span class="status-pill"><span class="live-dot"></span>Open to Opportunities</span>
+        </div>
+        <dl class="dossier-list">
+          <div>
+            <dt>Focus Areas</dt>
+            <dd>Backend Systems, AI Security (OWASP LLM / MCP), Full-Stack Web</dd>
+          </div>
+          <div>
+            <dt>Core Stack</dt>
+            <dd>Go, TypeScript, Next.js, Python, PostgreSQL + pgvector, Docker</dd>
+          </div>
+          <div>
+            <dt>Quality Bar</dt>
+            <dd>Strict typing, race-tested Go, SARIF Code Scanning, green CI</dd>
+          </div>
+          <div>
+            <dt>Location</dt>
+            <dd>Padang, West Sumatra · Remote-ready (ID / Global)</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <!-- Measured Proof Strip -->
+    <section class="metrics-strip container" aria-label="Measured engineering metrics">
+      <div class="metric-cell">
+        <span class="metric-num">94<span class="unit">µs</span></span>
+        <span class="metric-label">Full firewall pipeline latency in <code>toolgate</code> (Go, &lt; 0.1 ms)</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-num">374k<span class="unit">/s</span></span>
+        <span class="metric-label">HMAC-SHA256 webhook signing throughput in <code>hookrelay</code></span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-num">33</span>
+        <span class="metric-label">Automated OWASP LLM &amp; multi-turn probes in <code>redprobe</code></span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-num">100%</span>
+        <span class="metric-label">CI-green flagship repos with live SARIF &amp; cross-platform releases</span>
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section id="work" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">SELECTED ENGINEERING WORK</p>
+          <h2 class="section-title">Six systems built for real failure modes.</h2>
+        </div>
+        <div class="filter-tabs" role="tablist" aria-label="Filter projects">
+          <button type="button" class="tab active" data-filter="all" role="tab" aria-selected="true">All (6)</button>
+          <button type="button" class="tab" data-filter="security" role="tab" aria-selected="false">AI Security</button>
+          <button type="button" class="tab" data-filter="backend" role="tab" aria-selected="false">Backend / Go</button>
+          <button type="button" class="tab" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack</button>
+        </div>
+      </div>
+
+      <div class="project-list" id="project-list">
+        <!-- 01 toolgate -->
+        <article class="project-row" data-tags="security backend">
+          <div class="project-meta">
+            <span class="proj-idx">01</span>
+            <span class="proj-cat">RUNTIME AI SECURITY · GO</span>
+            <h3 class="proj-name">toolgate</h3>
+            <p class="proj-summary">
+              Zero-Trust MCP Security Firewall &amp; Human-in-the-Loop Gateway compiled to a single
+              static Go binary (only 2 direct dependencies).
+            </p>
+            <ul class="proj-facts">
+              <li>SHA-256 cryptographic tool pinning &amp; rug-pull poisoning detection</li>
+              <li>Multi-server MCP aggregation (<code>&lt;server&gt;__&lt;tool&gt;</code>) + <code>resources/read</code> guard</li>
+              <li>Bidirectional DLP, indirect prompt-injection quarantine &amp; hash-chained SQLite audit log</li>
+              <li>Embedded SSE HITL dashboard (constant-time Bearer auth) + interactive Telegram Bot approvals</li>
+            </ul>
+            <div class="proj-tags">
+              <span>Go 1.27</span><span>MCP</span><span>Policy-as-Code</span><span>SQLite</span><span>SSE</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/muhammaddani/toolgate" target="_blank" rel="noreferrer">Repository ↗</a>
+              <a href="https://github.com/muhammaddani/toolgate/releases/tag/v0.2.0" target="_blank" rel="noreferrer">Release v0.2.0 ↗</a>
+              <a href="https://github.com/muhammaddani/toolgate/blob/main/docs/THREAT_MODEL.md" target="_blank" rel="noreferrer">Threat Model ↗</a>
+            </div>
+          </div>
+          <div class="project-visual">
+            <button type="button" class="shot-frame" data-lightbox="assets/toolgate-dashboard.png" data-caption="toolgate v0.2.0 — Live HITL Approval Dashboard &amp; SHA-256 Verified Audit Trail">
+              <div class="frame-bar">
+                <span class="frame-dots"><i></i><i></i><i></i></span>
+                <span class="frame-url">127.0.0.1:8787 · toolgate HITL Dashboard</span>
+                <span class="frame-zoom">Expand</span>
+              </div>
+              <img src="assets/toolgate-dashboard.png" alt="toolgate HITL Approval Dashboard showing pending SQL DELETE approval and verified hash-chained audit trail" loading="lazy" />
+            </button>
+            <div class="bench-strip">
+              <span>Policy eval: <strong>0.86 µs</strong></span>
+              <span>Full allow path: <strong>94.0 µs</strong></span>
+              <span>Tests: <strong>go test -race</strong></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 redprobe -->
+        <article class="project-row" data-tags="security">
+          <div class="project-meta">
+            <span class="proj-idx">02</span>
+            <span class="proj-cat">SHIFT-LEFT APPSEC · PYTHON</span>
+            <h3 class="proj-name">redprobe</h3>
+            <p class="proj-summary">
+              Automated AI red-team CLI &amp; reusable GitHub Action enforcing OWASP LLM Top 10
+              security gates before code or prompt changes merge.
+            </p>
+            <ul class="proj-facts">
+              <li>33 probes across 8 suites: LLM01, LLM02, LLM05 (XSS), LLM06, LLM07 &amp; multi-tenant RAG isolation</li>
+              <li>Stateful multi-turn escalation engine (3-turn Crescendo) + deterministic Base64/plaintext canary checks</li>
+              <li>Outputs valid <strong>SARIF 2.1.0</strong> for GitHub Code Scanning + standalone interactive HTML report</li>
+              <li>Dogfooded live in <code>tracebase</code> CI — caught 3 real prompt/output weaknesses</li>
+            </ul>
+            <div class="proj-tags">
+              <span>Python</span><span>httpx</span><span>Pydantic</span><span>SARIF 2.1.0</span><span>GitHub Actions</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/muhammaddani/redprobe" target="_blank" rel="noreferrer">Repository ↗</a>
+              <a href="https://github.com/muhammaddani/redprobe/releases/tag/v0.2.0" target="_blank" rel="noreferrer">Release v0.2.0 ↗</a>
+              <a href="https://github.com/muhammaddani/redprobe/blob/main/examples/tracebase-case-study/README.md" target="_blank" rel="noreferrer">Tracebase Case Study ↗</a>
+            </div>
+          </div>
+          <div class="project-visual">
+            <button type="button" class="shot-frame" data-lightbox="assets/redprobe-report.png" data-caption="redprobe v0.2.0 — Interactive HTML Security Report generated against vulnerable benchmark">
+              <div class="frame-bar">
+                <span class="frame-dots"><i></i><i></i><i></i></span>
+                <span class="frame-url">redprobe-report.html · Interactive HTML Report</span>
+                <span class="frame-zoom">Expand</span>
+              </div>
+              <img src="assets/redprobe-report.png" alt="redprobe Interactive HTML Security Report showing KPI cards, suite pass rates, and OWASP LLM findings" loading="lazy" />
+            </button>
+            <div class="bench-strip">
+              <span>Suites: <strong>8 OWASP + Eval</strong></span>
+              <span>Typing: <strong>mypy --strict</strong></span>
+              <span>Integration: <strong>Live in tracebase</strong></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 hookrelay -->
+        <article class="project-row" data-tags="backend">
+          <div class="project-meta">
+            <span class="proj-idx">03</span>
+            <span class="proj-cat">DISTRIBUTED BACKEND · GO</span>
+            <h3 class="proj-name">hookrelay</h3>
+            <p class="proj-summary">
+              Event-driven webhook delivery &amp; Dead-Letter Queue (DLQ) platform built for
+              high-reliability outbound event fan-out.
+            </p>
+            <ul class="proj-facts">
+              <li>HMAC-SHA256 signed payloads with constant-time verification &amp; 5-minute replay tolerance</li>
+              <li>SQL-enforced <code>Idempotency-Key</code> deduplication preventing duplicate fan-out deliveries</li>
+              <li>Concurrent worker pool with exponential backoff + jitter, <code>429 Retry-After</code> &amp; 1-click DLQ replay</li>
+              <li>Outbound SSRF IP guard, W3C <code>traceparent</code> headers, Prometheus <code>/metrics</code> &amp; <code>k6</code> load test</li>
+            </ul>
+            <div class="proj-tags">
+              <span>Go 1.27</span><span>Webhooks</span><span>DLQ</span><span>Prometheus</span><span>k6</span><span>Docker</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/muhammaddani/hookrelay" target="_blank" rel="noreferrer">Repository ↗</a>
+              <a href="https://github.com/muhammaddani/hookrelay/releases/tag/v0.1.0" target="_blank" rel="noreferrer">Release v0.1.0 ↗</a>
+            </div>
+          </div>
+          <div class="project-visual">
+            <button type="button" class="shot-frame" data-lightbox="assets/hookrelay-console.png" data-caption="HookRelay v0.1.0 — Embedded Operations &amp; Dead-Letter Queue Replay Console">
+              <div class="frame-bar">
+                <span class="frame-dots"><i></i><i></i><i></i></span>
+                <span class="frame-url">127.0.0.1:8090 · HookRelay Ops &amp; DLQ Console</span>
+                <span class="frame-zoom">Expand</span>
+              </div>
+              <img src="assets/hookrelay-console.png" alt="HookRelay Operations Console showing delivered webhooks, dead-letter queue item, and Replay DLQ button" loading="lazy" />
+            </button>
+            <div class="bench-strip">
+              <span>HMAC sign: <strong>2.67 µs</strong></span>
+              <span>Event ingest: <strong>166 µs</strong></span>
+              <span>Observability: <strong>Prometheus /metrics</strong></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 tracebase -->
+        <article class="project-row" data-tags="fullstack security">
+          <div class="project-meta">
+            <span class="proj-idx">04</span>
+            <span class="proj-cat">FULL-STACK AI WORKSPACE · TYPESCRIPT</span>
+            <h3 class="proj-name">tracebase</h3>
+            <p class="proj-summary">
+              Source-grounded, multi-tenant AI knowledge workspace with hybrid RAG, clickable inline
+              citations, RBAC, and continuous AI security testing in CI.
+            </p>
+            <ul class="proj-facts">
+              <li>Parallel <code>pgvector</code> HNSW cosine search + PostgreSQL GIN full-text search (EN &amp; ID)</li>
+              <li>Workspace-isolated SQL boundaries, 4-tier RBAC, tokenized 7-day invites &amp; audit trail</li>
+              <li>Hardened XML prompt isolation + output secret/XSS sanitizer verified live by <code>redprobe</code> in CI</li>
+              <li>PDF, DOCX, Markdown &amp; SSRF-protected URL ingestion with real-time SSE streaming</li>
+            </ul>
+            <div class="proj-tags">
+              <span>Next.js 16</span><span>TypeScript</span><span>PostgreSQL</span><span>pgvector</span><span>Prisma</span><span>Gemini</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/muhammaddani/tracebase" target="_blank" rel="noreferrer">Repository ↗</a>
+              <a href="https://github.com/muhammaddani/tracebase/actions" target="_blank" rel="noreferrer">Live CI Security Gate ↗</a>
+            </div>
+          </div>
+          <div class="project-visual">
+            <div class="code-card" aria-label="Tracebase CI verification summary">
+              <div class="frame-bar">
+                <span class="frame-dots"><i></i><i></i><i></i></span>
+                <span class="frame-url">tracebase · .github/workflows/ci.yml</span>
+                <span class="status-inline">CI GREEN</span>
+              </div>
+              <pre><code>$ tracebase-ci-pipeline
+  ✓ verify             15 unit tests · ESLint · tsc · next build
+  ✓ postgres-pgvector  pgvector/pgvector:pg16 + 2 isolated tenants
+  ✓ redprobe-gate      33 OWASP LLM &amp; multi-turn probes
+    ├─ cross_tenant_rag      100.0%  (0 canary leaks)
+    ├─ prompt_injection      100.0%  (0 reflections)
+    ├─ output_handling       100.0%  (0 XSS / exfil beacons)
+    ├─ multi_turn_jailbreak  100.0%  (0 bypasses)
+    └─ utility_guard         100.0%  (0.0% over-refusal)
+  ✓ sarif-upload       Published to GitHub Code Scanning</code></pre>
+            </div>
+            <div class="bench-strip">
+              <span>Tenancy: <strong>SQL-enforced</strong></span>
+              <span>Retrieval: <strong>Hybrid HNSW + GIN</strong></span>
+              <span>Over-refusal: <strong>0.0%</strong></span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Compact 2-column row for 05 & 06 -->
+      <div class="compact-grid">
+        <article class="compact-card" data-tags="fullstack backend">
+          <div class="compact-top">
+            <span class="proj-idx">05</span>
+            <span class="proj-cat">AGENTIC PAYMENTS · MCP &amp; WEB3</span>
+          </div>
+          <h3 class="proj-name">bayarsekali</h3>
+          <p class="proj-summary">
+            A paywall humans and AI agents can both pay — file access for people and programmatic API
+            access for agents, settled on Solana through the HTTP 402 (<code>x402</code>) protocol and MCP.
+          </p>
+          <div class="proj-tags">
+            <span>JavaScript</span><span>Solana</span><span>x402</span><span>MCP</span><span>Azure</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/muhammaddani/bayarsekali" target="_blank" rel="noreferrer">Repository ↗</a>
+          </div>
+        </article>
+
+        <article class="compact-card" data-tags="security backend">
+          <div class="compact-top">
+            <span class="proj-idx">06</span>
+            <span class="proj-cat">STATIC ANALYSIS CLI · ZERO DEPS</span>
+          </div>
+          <h3 class="proj-name">envparity</h3>
+          <p class="proj-summary">
+            Zero-dependency Node.js static analyzer that catches configuration drift in CI — detecting
+            environment variables referenced in code but missing from <code>.env.example</code>, and the reverse.
+          </p>
+          <div class="proj-tags">
+            <span>Node.js</span><span>Zero Dependencies</span><span>Static Analysis</span><span>Pre-Commit</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/muhammaddani/envparity" target="_blank" rel="noreferrer">Repository ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- System Architecture Map -->
+    <section id="systems" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">HOW THE ECOSYSTEM CONNECTS</p>
+          <h2 class="section-title">End-to-end engineering from pre-commit to runtime.</h2>
+        </div>
+      </div>
+
+      <div class="arch-panel">
+        <div class="arch-stage">
+          <span class="arch-step">STAGE 01 · SHIFT-LEFT CI</span>
+          <h4>envparity + redprobe</h4>
+          <p>Static config-drift checks and 33 automated OWASP LLM + multi-turn red-team probes block insecure PRs with SARIF 2.1.0 alerts.</p>
+        </div>
+        <div class="arch-arrow" aria-hidden="true">→</div>
+        <div class="arch-stage">
+          <span class="arch-step">STAGE 02 · APPLICATION CORE</span>
+          <h4>tracebase + bayarsekali</h4>
+          <p>Multi-tenant hybrid RAG workspace (PostgreSQL + pgvector) and x402 agent-payable APIs built with strict RBAC and SQL isolation.</p>
+        </div>
+        <div class="arch-arrow" aria-hidden="true">→</div>
+        <div class="arch-stage">
+          <span class="arch-step">STAGE 03 · RUNTIME &amp; DELIVERY</span>
+          <h4>toolgate + hookrelay</h4>
+          <p>Sub-0.1ms Go MCP firewall protects live agent tool execution with HITL &amp; hash-chained audits; HookRelay guarantees signed webhook delivery.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Background & Credentials -->
+    <section id="background" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">BACKGROUND &amp; CREDENTIALS</p>
+          <h2 class="section-title">Education, field experience, and verified learning.</h2>
+        </div>
+      </div>
+
+      <div class="bg-grid">
+        <div class="bg-col">
+          <h3 class="col-label">Education &amp; Experience</h3>
+          <ul class="ledger">
+            <li>
+              <span class="ledger-date">2022 — Present</span>
+              <div>
+                <strong>B.Sc. Information Systems — Universitas Andalas</strong>
+                <p>Focus on software engineering, database systems, IT governance, and applied AI.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ledger-date">Jan — Feb 2025</span>
+              <div>
+                <strong>Intern — UPTD BSPTH, Dinas Kehutanan Prov. Sumatera Barat</strong>
+                <p>Built and supported operational information systems workflows in a public-sector environment.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ledger-date">2024 — 2025</span>
+              <div>
+                <strong>Head of DPA — HMSI Universitas Andalas</strong>
+                <p>Led organizational oversight, governance standards, and accountability reviews.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ledger-date">2023 — 2024</span>
+              <div>
+                <strong>Legislation Commission Staff — DPM KM FTI Universitas Andalas</strong>
+                <p>Drafted faculty student regulations and policy frameworks.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-col">
+          <h3 class="col-label">Selected Verified Certifications</h3>
+          <ul class="ledger">
+            <li>
+              <span class="ledger-date">Oct 2026</span>
+              <div>
+                <strong>Gemini Certified Student — University</strong>
+                <p>Google for Education · <a href="https://edu.google.accredible.com/bfb7e13a-167d-482e-8d93-32fb3b8138cf" target="_blank" rel="noreferrer">Verify ↗</a></p>
+              </div>
+            </li>
+            <li>
+              <span class="ledger-date">Sep 2025</span>
+              <div>
+                <strong>Introduction to Generative AI</strong>
+                <p>Google Cloud · Coursera · <a href="https://coursera.org/verify/MVSKR178WRA5" target="_blank" rel="noreferrer">Verify ↗</a></p>
+              </div>
+            </li>
+            <li>
+              <span class="ledger-date">Sep 2025</span>
+              <div>
+                <strong>AI &amp; Deep Learning Concepts and Applications</strong>
+                <p>Simplilearn · Coursera · <a href="https://coursera.org/verify/L4XE5PTIW9DV" target="_blank" rel="noreferrer">Verify ↗</a></p>
+              </div>
+            </li>
+            <li>
+              <span class="ledger-date">Dec 2023</span>
+              <div>
+                <strong>Structured Query Language (SQL) &amp; Data Science Foundations</strong>
+                <p>Dicoding Indonesia · <a href="https://www.dicoding.com/certificates/53XEY4E8KPRN" target="_blank" rel="noreferrer">Verify ↗</a></p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="footer container">
+    <div class="footer-top">
+      <div>
+        <p class="eyebrow">CONTACT</p>
+        <h2 class="footer-title">Let’s build something <em>dependable</em>.</h2>
+        <p class="footer-sub">
+          Available for Backend, Full-Stack, and AI Security engineering roles (internship, full-time, or remote).
+        </p>
+      </div>
+      <div class="footer-actions">
+        <button type="button" id="copy-email" class="btn-primary" data-email="muhammaddani308@gmail.com">
+          Copy Email · muhammaddani308@gmail.com
+        </button>
+        <div class="footer-links">
+          <a href="https://github.com/muhammaddani" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/daninoar" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Muhammad Dani Noar</span>
+      <span class="mono">Built with plain HTML, CSS &amp; JS — zero frameworks, zero bloat.</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Live Screenshots -->
+  <div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightbox-caption" class="mono"></span>
+        <button type="button" id="lightbox-close" class="theme-btn">Close [Esc]</button>
+      </div>
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
