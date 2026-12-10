@@ -602,13 +602,27 @@ code {
   color: inherit;
 }
 
-.code-card .workflow-preview {
-  white-space: pre-wrap;
-}
-
 .hero-lead a[href="#register-ai"] {
   text-decoration: underline;
   text-underline-offset: 0.16em;
+}
+
+.case-study { max-width: 76rem; padding-block: clamp(2rem, 6vw, 5rem); }
+.case-study h1 { max-width: 22ch; }
+.case-study-lead { max-width: 65ch; }
+.case-study-actions { margin-top: 1.25rem; }
+.case-study-section { margin-top: clamp(2rem, 5vw, 4rem); }
+.case-study-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+.case-study-step { margin: 0; min-width: 0; scroll-margin-top: 6rem; }
+.case-study-step h3 { margin: .8rem 0 .35rem; }
+.case-study-step p { color: var(--muted); }
+.case-study-architecture { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.case-study-architecture div { background: var(--card); border: 1px solid var(--rule); border-radius: .4rem; padding: 1.05rem 1.2rem; }
+.case-study-architecture dt { font-weight: 700; }
+.case-study-architecture dd { margin: .4rem 0 0; color: var(--muted); }
+.case-study-note { border-left: 2px solid var(--accent); padding-left: 1rem; margin-top: 1rem; max-width: 72ch; }
+@media (max-width: 700px) {
+  .case-study-grid, .case-study-architecture { grid-template-columns: minmax(0, 1fr); }
 }
 
 .bench-strip {

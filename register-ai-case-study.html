@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register AI Case Study · Muhammad Dani Noar</title>
+  <meta name="description" content="A high-risk AI use case from submission through evidence, approval, and audit. Includes screenshots and implementation notes from Register AI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="wordmark" href="./"><span class="wordmark-dot" aria-hidden="true"></span>M. DANI NOAR</a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="index.html#register-ai">Back to work</a>
+        <button type="button" id="theme-toggle" class="theme-btn" aria-label="Toggle color theme">Dark</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container case-study">
+    <p class="eyebrow">REGISTER AI · CASE AI-0005</p>
+    <h1 class="hero-title">From AI use request to verified audit history</h1>
+    <p class="hero-lead case-study-lead">A fictional support team wants an AI assistant to summarize tickets. Staff compare each summary against the original ticket. Since the tickets can contain customer identifiers, the register assigns high risk and requires three controls before approval.</p>
+    <div class="hero-actions case-study-actions">
+      <a class="btn-primary" href="ai-governance-register/">Try the live demo</a>
+      <a class="btn-link" href="https://github.com/muhammaddani/ai-governance-register/tree/main/docs/case-study">Technical case study on GitHub ↗</a>
+    </div>
+
+    <section class="case-study-section" aria-labelledby="workflow-title">
+      <div class="section-head">
+        <div>
+          <h2 id="workflow-title" class="section-title">The review in four steps</h2>
+          <p class="proj-summary">Screenshots captured from a single browser session with fictional data. Open any image to inspect it at full size.</p>
+        </div>
+      </div>
+      <div class="case-study-grid">
+        <figure class="case-study-step">
+          <a class="shot-frame" href="assets/register-ai/01-pengajuan.jpg"><img src="assets/register-ai/01-pengajuan.jpg" width="1280" height="900" alt="The requester submitted AI-0005 as a high-risk case with zero of three control references" loading="lazy"></a>
+          <figcaption><h3>Submit the request</h3><p>The requester records restricted data and sets the assistant to advice only. The application enters review at revision 2.</p></figcaption>
+        </figure>
+        <figure class="case-study-step">
+          <a class="shot-frame" href="assets/register-ai/02-peninjauan.jpg"><img src="assets/register-ai/02-peninjauan.jpg" width="1280" height="900" alt="The reviewer's approval button is disabled while all three required controls lack evidence" loading="lazy"></a>
+          <figcaption><h3>Request revisions</h3><p>Approval is blocked. The reviewer asks for de-identification rules, a human review step, and evidence of evaluation on fictional tickets.</p></figcaption>
+        </figure>
+        <figure class="case-study-step">
+          <a class="shot-frame" href="assets/register-ai/03-bukti.jpg"><img src="assets/register-ai/03-bukti.jpg" width="1280" height="900" alt="All three controls have evidence and the audit history retains the earlier evidence withdrawal" loading="lazy"></a>
+          <figcaption><h3>Correct and resubmit evidence</h3><p>The requester withdraws an outdated reference, records why, and supplies three control references. Revision 9 sends the updated case back to review.</p></figcaption>
+        </figure>
+        <figure class="case-study-step" id="verification">
+          <a class="shot-frame" href="assets/register-ai/04-audit.jpg"><img src="assets/register-ai/04-audit.jpg" width="1280" height="900" alt="The auditor verifies ten revisions for the approved case with a review date of March 10, 2027" loading="lazy"></a>
+          <figcaption><h3>Approve and verify the history</h3><p>The reviewer sets a follow-up date. The auditor replays all 10 revisions and confirms that the recorded history matches the approved case.</p></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-study-section" aria-labelledby="architecture-title">
+      <h2 id="architecture-title" class="section-title">How the workflow runs</h2>
+      <dl class="case-study-architecture">
+        <div><dt>Browser demo → WebAssembly</dt><dd>The demo runs the Rust rules in the browser. Each tab holds its own fictional records, so reviewers can switch roles without a shared database.</dd></div>
+        <div><dt>Local organization mode → Axum → redb</dt><dd>Axum checks the session and role. A redb transaction commits the case and its audit event together. Concurrent decisions based on the same revision cannot both succeed.</dd></div>
+        <div><dt>Shared Rust model</dt><dd>Both runtimes enforce the same transitions and evidence requirements. The UI renders the checklist from the model's required controls.</dd></div>
+        <div><dt>Audit JSON → replay verifier</dt><dd>The auditor can replay the stored history or check an exported package. The verifier reconstructs the final case using the same transition rules.</dd></div>
+      </dl>
+      <p class="case-study-note">This is a simulated governance workflow. Evidence entries are document references. Audit replay checks internal consistency, while proving the file's origin requires a trusted source or signature.</p>
+    </section>
+  </main>
+</body>
+</html>
