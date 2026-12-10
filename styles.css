@@ -602,6 +602,15 @@ code {
   color: inherit;
 }
 
+.code-card .workflow-preview {
+  white-space: pre-wrap;
+}
+
+.hero-lead a[href="#register-ai"] {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
 .bench-strip {
   margin-top: 12px;
   display: flex;

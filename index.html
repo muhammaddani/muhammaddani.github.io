@@ -11,7 +11,7 @@
   />
   <meta
     name="description"
-    content="Portfolio of Muhammad Dani Noar — Information Systems @ Universitas Andalas. Building reliable Go backends, AI security firewalls, OWASP LLM CI gates, and multi-tenant web applications."
+    content="Portfolio of Muhammad Dani Noar — Information Systems @ Universitas Andalas. Building AI governance systems, reliable backends, and security tooling."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -49,9 +49,10 @@
           Engineering <em>reliable</em> backends, AI security defenses, and software that ships CI&#8209;green.
         </h1>
         <p class="hero-lead">
-          I build production-oriented developer tools, multi-tenant web systems, and security
-          infrastructure across <strong>Go</strong>, <strong>TypeScript</strong>, and <strong>Python</strong>.
-          Every flagship project ships with automated adversarial tests, measured benchmarks, and reproducible releases.
+          I build information systems, backends, and security tooling with
+          <strong>Rust</strong>, <strong>Go</strong>, <strong>TypeScript</strong>, and <strong>Python</strong>.
+          My flagship project, <a href="#register-ai"><strong>Register AI</strong></a>,
+          helps teams review and audit how their organization uses AI.
         </p>
         <div class="hero-actions">
           <a class="btn-primary" href="#work">Explore Selected Work</a>
@@ -68,11 +69,11 @@
         <dl class="dossier-list">
           <div>
             <dt>Focus Areas</dt>
-            <dd>Backend Systems, AI Security (OWASP LLM / MCP), Full-Stack Web</dd>
+            <dd>AI Governance, Backend Systems, AI Security (OWASP LLM / MCP)</dd>
           </div>
           <div>
             <dt>Core Stack</dt>
-            <dd>Go, TypeScript, Next.js, Python, PostgreSQL + pgvector, Docker</dd>
+            <dd>Rust, Go, TypeScript, Next.js, Python, PostgreSQL + pgvector, Docker</dd>
           </div>
           <div>
             <dt>Quality Bar</dt>
@@ -101,8 +102,8 @@
         <span class="metric-label">Automated OWASP LLM &amp; multi-turn probes in <code>redprobe</code></span>
       </div>
       <div class="metric-cell">
-        <span class="metric-num">100%</span>
-        <span class="metric-label">CI-green flagship repos with live SARIF &amp; cross-platform releases</span>
+        <span class="metric-num">3</span>
+        <span class="metric-label">Roles you can try in the <a href="#register-ai">Register AI</a> demo</span>
       </div>
     </section>
 
@@ -111,10 +112,10 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">SELECTED ENGINEERING WORK</p>
-          <h2 class="section-title">Seven systems built for real failure modes.</h2>
+          <h2 class="section-title">Eight projects across governance, security, and backend systems.</h2>
         </div>
         <div class="filter-tabs" role="tablist" aria-label="Filter projects">
-          <button type="button" class="tab active" data-filter="all" role="tab" aria-selected="true">All (7)</button>
+          <button type="button" class="tab active" data-filter="all" role="tab" aria-selected="true">All (8)</button>
           <button type="button" class="tab" data-filter="security" role="tab" aria-selected="false">AI Security</button>
           <button type="button" class="tab" data-filter="backend" role="tab" aria-selected="false">Backend &amp; CLI</button>
           <button type="button" class="tab" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack</button>
@@ -122,10 +123,49 @@
       </div>
 
       <div class="project-list" id="project-list">
-        <!-- 01 toolgate -->
-        <article class="project-row" data-tags="security backend">
+        <!-- 01 Register AI -->
+        <article id="register-ai" class="project-row" data-tags="fullstack backend">
           <div class="project-meta">
             <span class="proj-idx">01</span>
+            <span class="proj-cat">FLAGSHIP · AI GOVERNANCE · RUST</span>
+            <h3 class="proj-name">Register AI</h3>
+            <p class="proj-summary">
+              An information system for tracking how an organization uses AI, assessing risk,
+              and documenting approvals and follow-up reviews.
+            </p>
+            <ul class="proj-facts">
+              <li>Requester, reviewer, and auditor workflows that you can try in one browser tab</li>
+              <li>Risk-based approval rules and an audit trail for evidence submissions and withdrawals</li>
+              <li>JSON audit exports with revision replay to verify the record's internal consistency</li>
+              <li>Shared Rust rules for the WebAssembly demo and the Axum server with persistent storage</li>
+            </ul>
+            <div class="proj-tags">
+              <span>Rust</span><span>Axum</span><span>redb</span><span>WebAssembly</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://muhammaddani.github.io/ai-governance-register/" target="_blank" rel="noreferrer">Live Demo ↗</a>
+              <a href="https://github.com/muhammaddani/ai-governance-register" target="_blank" rel="noreferrer">Repository ↗</a>
+            </div>
+          </div>
+          <div class="project-visual">
+            <div class="code-card">
+              <div class="frame-bar">
+                <span class="frame-url">AI-0002 · Sample review</span>
+                <span class="frame-zoom">HIGH RISK</span>
+              </div>
+              <pre class="workflow-preview">Customer support ticket triage
+
+REQUESTER   Submits evidence for assessment
+REVIEWER    Requests evidence for missing controls
+AUDITOR     Exports and replays the decision history</pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 toolgate -->
+        <article class="project-row" data-tags="security backend">
+          <div class="project-meta">
+            <span class="proj-idx">02</span>
             <span class="proj-cat">RUNTIME AI SECURITY · GO</span>
             <h3 class="proj-name">toolgate</h3>
             <p class="proj-summary">
@@ -164,10 +204,10 @@
           </div>
         </article>
 
-        <!-- 02 redprobe -->
+        <!-- 03 redprobe -->
         <article class="project-row" data-tags="security">
           <div class="project-meta">
-            <span class="proj-idx">02</span>
+            <span class="proj-idx">03</span>
             <span class="proj-cat">SHIFT-LEFT APPSEC · PYTHON</span>
             <h3 class="proj-name">redprobe</h3>
             <p class="proj-summary">
@@ -206,10 +246,10 @@
           </div>
         </article>
 
-        <!-- 03 hookrelay -->
+        <!-- 04 hookrelay -->
         <article class="project-row" data-tags="backend">
           <div class="project-meta">
-            <span class="proj-idx">03</span>
+            <span class="proj-idx">04</span>
             <span class="proj-cat">DISTRIBUTED BACKEND · GO</span>
             <h3 class="proj-name">hookrelay</h3>
             <p class="proj-summary">
@@ -247,10 +287,10 @@
           </div>
         </article>
 
-        <!-- 04 tracebase -->
+        <!-- 05 tracebase -->
         <article class="project-row" data-tags="fullstack security">
           <div class="project-meta">
-            <span class="proj-idx">04</span>
+            <span class="proj-idx">05</span>
             <span class="proj-cat">FULL-STACK AI WORKSPACE · TYPESCRIPT</span>
             <h3 class="proj-name">tracebase</h3>
             <p class="proj-summary">
@@ -302,7 +342,7 @@
       <div class="compact-grid">
         <article class="compact-card" data-tags="fullstack backend">
           <div class="compact-top">
-            <span class="proj-idx">05</span>
+            <span class="proj-idx">06</span>
             <span class="proj-cat">AGENTIC PAYMENTS · MCP &amp; WEB3</span>
           </div>
           <h3 class="proj-name">bayarsekali</h3>
@@ -320,7 +360,7 @@
 
         <article class="compact-card" data-tags="security backend">
           <div class="compact-top">
-            <span class="proj-idx">06</span>
+            <span class="proj-idx">07</span>
             <span class="proj-cat">STATIC ANALYSIS CLI · ZERO DEPS</span>
           </div>
           <h3 class="proj-name">envparity</h3>
@@ -338,7 +378,7 @@
 
         <article id="payment-reconcile" class="compact-card" data-tags="backend">
           <div class="compact-top">
-            <span class="proj-idx">07</span>
+            <span class="proj-idx">08</span>
             <span class="proj-cat">PAYMENT RECONCILIATION · CLI</span>
           </div>
           <h3 class="proj-name">payment-reconcile</h3>
