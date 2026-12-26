@@ -222,7 +222,7 @@
             </div>
             <div class="proj-links">
               <a href="https://github.com/muhammaddani/redprobe" target="_blank" rel="noreferrer">Repository ↗</a>
-              <a href="https://github.com/muhammaddani/redprobe/releases/tag/v0.2.0" target="_blank" rel="noreferrer">Release v0.2.0 ↗</a>
+              <a href="https://github.com/muhammaddani/redprobe/releases/tag/v0.4.0" target="_blank" rel="noreferrer">Release v0.4.0 ↗</a>
               <a href="https://github.com/muhammaddani/redprobe/blob/main/examples/tracebase-case-study/README.md" target="_blank" rel="noreferrer">Tracebase Case Study ↗</a>
             </div>
           </div>
@@ -312,22 +312,20 @@
             <div class="code-card" aria-label="Tracebase CI verification summary">
               <div class="frame-bar">
                 <span class="frame-dots"><i></i><i></i><i></i></span>
-                <span class="frame-url">tracebase · .github/workflows/ci.yml</span>
+                <span class="frame-url">tracebase · .github/workflows</span>
                 <span class="status-inline">CI GREEN</span>
               </div>
               <pre><code>$ tracebase-ci-pipeline
-  ✓ verify             20 unit tests · ESLint · tsc · next build
+  ✓ verify             26 unit tests · ESLint · tsc · next build
   ✓ postgres-pgvector  pgvector/pgvector:pg16 + 2 isolated tenants
-  ✓ redprobe-gate      33 OWASP LLM &amp; multi-turn probes
-    ├─ covers    retrieval, tenant isolation, excerpt fallback
-    └─ excludes  answers written by the Gemini model
-  ○ live-gemini-gate   configured, not run yet
+  ✓ redprobe-gate      33 OWASP LLM probes, no model
+  ✓ live-gemini-gate   33/33 probes answered by Gemini
   ✓ sarif-upload       Published to GitHub Code Scanning</code></pre>
             </div>
             <div class="bench-strip">
               <span>Tenancy: <strong>SQL-enforced</strong></span>
               <span>Retrieval: <strong>Hybrid HNSW + GIN</strong></span>
-              <span>CI gate: <strong>No model yet</strong></span>
+              <span>Live Gemini gate: <strong>33/33</strong></span>
             </div>
           </div>
         </article>
