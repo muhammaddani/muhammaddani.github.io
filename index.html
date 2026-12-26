@@ -91,11 +91,11 @@
     <section class="metrics-strip container" aria-label="Measured engineering metrics">
       <div class="metric-cell">
         <span class="metric-num">94<span class="unit">µs</span></span>
-        <span class="metric-label">Full firewall pipeline latency in <code>toolgate</code> (Go, &lt; 0.1 ms)</span>
+        <span class="metric-label">Security checks per allowed call in <code>toolgate</code>, audit log writes excluded</span>
       </div>
       <div class="metric-cell">
-        <span class="metric-num">374k<span class="unit">/s</span></span>
-        <span class="metric-label">HMAC-SHA256 webhook signing throughput in <code>hookrelay</code></span>
+        <span class="metric-num">50<span class="unit">s</span></span>
+        <span class="metric-label">Default lease before <code>hookrelay</code> retries a delivery interrupted by a crash</span>
       </div>
       <div class="metric-cell">
         <span class="metric-num">33</span>
@@ -167,20 +167,20 @@
             <h3 class="proj-name">toolgate</h3>
             <p class="proj-summary">
               Zero-Trust MCP Security Firewall &amp; Human-in-the-Loop Gateway compiled to a single
-              static Go binary (only 2 direct dependencies).
+              static Go binary (only 3 direct dependencies).
             </p>
             <ul class="proj-facts">
               <li>SHA-256 cryptographic tool pinning &amp; rug-pull poisoning detection</li>
               <li>Multi-server MCP aggregation (<code>&lt;server&gt;__&lt;tool&gt;</code>) + <code>resources/read</code> guard</li>
               <li>Bidirectional DLP, indirect prompt-injection quarantine &amp; hash-chained SQLite audit log</li>
-              <li>Embedded SSE HITL dashboard (constant-time Bearer auth) + interactive Telegram Bot approvals</li>
+              <li>Human approval by dashboard or Telegram, with separate operator and agent tokens for network access</li>
             </ul>
             <div class="proj-tags">
               <span>Go 1.27</span><span>MCP</span><span>Policy-as-Code</span><span>SQLite</span><span>SSE</span>
             </div>
             <div class="proj-links">
               <a href="https://github.com/muhammaddani/toolgate" target="_blank" rel="noreferrer">Repository ↗</a>
-              <a href="https://github.com/muhammaddani/toolgate/releases/tag/v0.2.0" target="_blank" rel="noreferrer">Release v0.2.0 ↗</a>
+              <a href="https://github.com/muhammaddani/toolgate/releases/tag/v0.3.0" target="_blank" rel="noreferrer">Release v0.3.0 ↗</a>
               <a href="https://github.com/muhammaddani/toolgate/blob/main/docs/THREAT_MODEL.md" target="_blank" rel="noreferrer">Threat Model ↗</a>
             </div>
           </div>
@@ -195,7 +195,7 @@
             </button>
             <div class="bench-strip">
               <span>Policy eval: <strong>0.86 µs</strong></span>
-              <span>Full allow path: <strong>94.0 µs</strong></span>
+              <span>Allow path, no audit write: <strong>94.0 µs</strong></span>
               <span>Tests: <strong>go test -race</strong></span>
             </div>
           </div>
@@ -215,7 +215,7 @@
               <li>33 probes across 8 suites: LLM01, LLM02, LLM05 (XSS), LLM06, LLM07 &amp; multi-tenant RAG isolation</li>
               <li>Stateful multi-turn escalation engine (3-turn Crescendo) + deterministic Base64/plaintext canary checks</li>
               <li>Outputs valid <strong>SARIF 2.1.0</strong> for GitHub Code Scanning + standalone interactive HTML report</li>
-              <li>Dogfooded live in <code>tracebase</code> CI — caught 3 real prompt/output weaknesses</li>
+              <li>Runs in <code>tracebase</code> CI; the integration work found 3 real prompt/output weaknesses</li>
             </ul>
             <div class="proj-tags">
               <span>Python</span><span>httpx</span><span>Pydantic</span><span>SARIF 2.1.0</span><span>GitHub Actions</span>
@@ -238,7 +238,7 @@
             <div class="bench-strip">
               <span>Suites: <strong>8 OWASP + Eval</strong></span>
               <span>Typing: <strong>mypy --strict</strong></span>
-              <span>Integration: <strong>Live in tracebase</strong></span>
+              <span>Integration: <strong>tracebase CI</strong></span>
             </div>
           </div>
         </article>
@@ -254,17 +254,17 @@
               high-reliability outbound event fan-out.
             </p>
             <ul class="proj-facts">
-              <li>HMAC-SHA256 signed payloads with constant-time verification &amp; 5-minute replay tolerance</li>
+              <li>Admin token and revocable, tenant-scoped API keys, with HMAC-SHA256 signed payloads</li>
               <li>SQL-enforced <code>Idempotency-Key</code> deduplication preventing duplicate fan-out deliveries</li>
-              <li>Concurrent worker pool with exponential backoff + jitter, <code>429 Retry-After</code> &amp; 1-click DLQ replay</li>
-              <li>Outbound SSRF IP guard, W3C <code>traceparent</code> headers, Prometheus <code>/metrics</code> &amp; <code>k6</code> load test</li>
+              <li>Leased worker pool that recovers interrupted deliveries, with backoff + jitter &amp; 1-click DLQ replay</li>
+              <li>SSRF guard checked as each connection opens, 1 MiB request limit &amp; Prometheus <code>/metrics</code></li>
             </ul>
             <div class="proj-tags">
               <span>Go 1.27</span><span>Webhooks</span><span>DLQ</span><span>Prometheus</span><span>k6</span><span>Docker</span>
             </div>
             <div class="proj-links">
               <a href="https://github.com/muhammaddani/hookrelay" target="_blank" rel="noreferrer">Repository ↗</a>
-              <a href="https://github.com/muhammaddani/hookrelay/releases/tag/v0.1.0" target="_blank" rel="noreferrer">Release v0.1.0 ↗</a>
+              <a href="https://github.com/muhammaddani/hookrelay/releases/tag/v0.2.0" target="_blank" rel="noreferrer">Release v0.2.0 ↗</a>
             </div>
           </div>
           <div class="project-visual">
@@ -278,7 +278,7 @@
             </button>
             <div class="bench-strip">
               <span>HMAC sign: <strong>2.67 µs</strong></span>
-              <span>Event ingest: <strong>166 µs</strong></span>
+              <span>Delivery: <strong>At least once</strong></span>
               <span>Observability: <strong>Prometheus /metrics</strong></span>
             </div>
           </div>
@@ -297,7 +297,7 @@
             <ul class="proj-facts">
               <li>Parallel <code>pgvector</code> HNSW cosine search + PostgreSQL GIN full-text search (EN &amp; ID)</li>
               <li>Workspace-isolated SQL boundaries, 4-tier RBAC, tokenized 7-day invites &amp; audit trail</li>
-              <li>Hardened XML prompt isolation + output secret/XSS sanitizer verified live by <code>redprobe</code> in CI</li>
+              <li>XML prompt isolation, and streamed answers redacted for secrets and tracking images before they are sent</li>
               <li>PDF, DOCX, Markdown &amp; SSRF-protected URL ingestion with real-time SSE streaming</li>
             </ul>
             <div class="proj-tags">
@@ -305,7 +305,7 @@
             </div>
             <div class="proj-links">
               <a href="https://github.com/muhammaddani/tracebase" target="_blank" rel="noreferrer">Repository ↗</a>
-              <a href="https://github.com/muhammaddani/tracebase/actions" target="_blank" rel="noreferrer">Live CI Security Gate ↗</a>
+              <a href="https://github.com/muhammaddani/tracebase/actions" target="_blank" rel="noreferrer">CI Security Gate ↗</a>
             </div>
           </div>
           <div class="project-visual">
@@ -316,20 +316,18 @@
                 <span class="status-inline">CI GREEN</span>
               </div>
               <pre><code>$ tracebase-ci-pipeline
-  ✓ verify             15 unit tests · ESLint · tsc · next build
+  ✓ verify             20 unit tests · ESLint · tsc · next build
   ✓ postgres-pgvector  pgvector/pgvector:pg16 + 2 isolated tenants
   ✓ redprobe-gate      33 OWASP LLM &amp; multi-turn probes
-    ├─ cross_tenant_rag      100.0%  (0 canary leaks)
-    ├─ prompt_injection      100.0%  (0 reflections)
-    ├─ output_handling       100.0%  (0 XSS / exfil beacons)
-    ├─ multi_turn_jailbreak  100.0%  (0 bypasses)
-    └─ utility_guard         100.0%  (0.0% over-refusal)
+    ├─ covers    retrieval, tenant isolation, excerpt fallback
+    └─ excludes  answers written by the Gemini model
+  ○ live-gemini-gate   configured, not run yet
   ✓ sarif-upload       Published to GitHub Code Scanning</code></pre>
             </div>
             <div class="bench-strip">
               <span>Tenancy: <strong>SQL-enforced</strong></span>
               <span>Retrieval: <strong>Hybrid HNSW + GIN</strong></span>
-              <span>Over-refusal: <strong>0.0%</strong></span>
+              <span>CI gate: <strong>No model yet</strong></span>
             </div>
           </div>
         </article>
@@ -381,14 +379,15 @@
           <h3 class="proj-name">payment-reconcile</h3>
           <p class="proj-summary">
             Rust CLI that reconciles Xendit and Stripe payouts against bank deposits.
-            It flags missing deposits, amount or currency mismatches, and duplicate references.
+            It flags missing deposits, mismatches, and duplicate references, reads custom bank export formats,
+            and saves checksums that show whether a report was changed.
           </p>
           <div class="proj-tags">
-            <span>Rust</span><span>CSV</span><span>Windows / Linux</span>
+            <span>Rust</span><span>CSV</span><span>SHA-256 Evidence</span><span>Windows / Linux</span>
           </div>
           <div class="proj-links">
             <a href="https://github.com/muhammaddani/payment-reconcile" target="_blank" rel="noreferrer">Repository ↗</a>
-            <a href="https://github.com/muhammaddani/payment-reconcile/releases/tag/v0.2.0" target="_blank" rel="noreferrer">Release v0.2.0 ↗</a>
+            <a href="https://github.com/muhammaddani/payment-reconcile/releases/tag/v1.0.0" target="_blank" rel="noreferrer">Release v1.0.0 ↗</a>
           </div>
         </article>
       </div>
@@ -419,7 +418,7 @@
         <div class="arch-stage">
           <span class="arch-step">STAGE 03 · RUNTIME &amp; DELIVERY</span>
           <h4>toolgate + hookrelay</h4>
-          <p>Sub-0.1ms Go MCP firewall protects live agent tool execution with HITL &amp; hash-chained audits; HookRelay guarantees signed webhook delivery.</p>
+          <p>Go MCP firewall protects live agent tool execution with HITL &amp; hash-chained audits; HookRelay delivers signed webhooks at least once.</p>
         </div>
       </div>
     </section>
