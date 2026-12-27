@@ -256,6 +256,7 @@
             </p>
             <ul class="proj-facts">
               <li>Admin token and revocable, tenant-scoped API keys, with HMAC-SHA256 signed payloads</li>
+              <li>Webhook signing secrets encrypted at rest with AES-256-GCM</li>
               <li>SQL-enforced <code>Idempotency-Key</code> deduplication preventing duplicate fan-out deliveries</li>
               <li>Leased worker pool that recovers interrupted deliveries, with backoff + jitter &amp; 1-click DLQ replay</li>
               <li>SSRF guard checked as each connection opens, 1 MiB request limit &amp; Prometheus <code>/metrics</code></li>
@@ -265,7 +266,7 @@
             </div>
             <div class="proj-links">
               <a href="https://github.com/muhammaddani/hookrelay" target="_blank" rel="noreferrer">Repository ↗</a>
-              <a href="https://github.com/muhammaddani/hookrelay/releases/tag/v0.2.0" target="_blank" rel="noreferrer">Release v0.2.0 ↗</a>
+              <a href="https://github.com/muhammaddani/hookrelay/releases/tag/v0.3.0" target="_blank" rel="noreferrer">Release v0.3.0 ↗</a>
             </div>
           </div>
           <div class="project-visual">
